@@ -1,0 +1,11 @@
+body {
+    background-color: #95256C;
+}
+.brick {
+    background-color: #C0F73E;
+    margin: 15px;
+}
+.container {
+    display: flex;
+    justify-content: center;
+}
