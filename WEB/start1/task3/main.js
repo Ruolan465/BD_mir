@@ -11,14 +11,12 @@ const students = [//создала массив с инф. об учниках �
     { name: "Maxim", grade: 5 } 
 ];
 function filterAndAverage(students, minGrade) {//создала функцию поиска учеников, поиск ср.зн
-    const topStudents = students.filter(student => student.grade > minGrade);
-//отобрала с оценкой выше аданнойв новый массив
+    const topStudents = students.filter(student => student.grade > minGrade);//отобрала с оценкой выше аданнойв новый массив
     console.log("Ученики с оценкой выше " + minGrade + ":");//вывела в консоль
-    for (let i = 0; i < topStudents.length; i++) {//перебрала мас., вывела имя и оценку
+    for (let i = 0; i < topStudents.length; i++) {//перебрала масс, вывела имя и оценку
  console.log(topStudents[i].name + " - " + topStudents[i].grade);
 }
-    const sum = students.reduce((acc, student) => acc + student.grade, 0);
-//сложила все оценки через редьюс
+    const sum = students.reduce((acc, student) => acc + student.grade, 0);//сложила все оценки через редьюс
     const average = sum / students.length;//поделила сум. оценок на аколва учеников
     console.log("Средняя оценка класса: " + average.toFixed(2));
 }//вывела ср.знач, округлила до 2 знаков

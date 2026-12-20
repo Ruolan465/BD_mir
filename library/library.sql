@@ -400,3 +400,163 @@ SELECT
 FROM loan
 WHERE actual_return_date IS NULL
 AND return_date < CURRENT_DATE;
+
+
+
+
+
+
+
+
+
+
+
+
+
+--повторение
+SELECT * FROM readers
+
+SELECT reader_id FROM readers
+where reader_id <=15
+
+SELECT * FROM readers
+where reader_id >=15
+
+SELECT * FROM readers
+where reader_id >15
+ORDER BY full_name
+
+SELECT title, publication_year FROM books
+ORDER BY publication_year ASC
+
+SELECT title, publication_year FROM books
+WHERE publication_year BETWEEN 1900 AND 2000
+ORDER BY publication_year DESC
+
+SELECT title, publication_year FROM books
+WHERE title ILIKE '%убийство%'
+ORDER BY publication_year
+
+SELECT title, publication_year FROM books
+WHERE title ILIKE '%мир%' AND publication_year BETWEEN 1850 and 2000
+ORDER BY publication_year
+
+SELECT * FROM books
+ORDER BY publication_year DESC
+LIMIT 5
+
+INSERT INTO readers
+ (full_name, phone) VALUES
+('Иван Сергеевич Петров', +7-900-100-00-31)
+
+UPDATE readers
+SET phone = '+7-900-100-00-31'
+WHERE reader_id = 31;
+UPDATE readers
+SET phone = '+7-900-100-00-99'
+WHERE full_name = 'Иван Сергеевич Петров';
+
+DELETE FROM readers
+WHERE reader_id = 31;
+
+SELECT
+b.title, a.name_autor
+FROM books b
+JOIN authorship ash on b.isbn = ash.isbn_book
+JOIN autor a on ash.id_autor = a.id_autor
+ORDER BY b.title;
+
+SELECT 
+r.full_name, 
+c.club_name
+FROM readers r
+LEFT JOIN members m on r.reader_id = m.reader_id
+LEFT JOIN club c on m.club_id = c.club_id 
+ORDER BY c.club_id;
+SELECT
+r.full_name,
+b.title,
+l.loan_date,
+l.return_date
+FROM readers r
+LEFT JOIN loan l on l.reader_id = r.reader_id
+LEFT JOIN books b on l.isbn_book = b.isbn;
+SELECT
+r.full_name,
+l.reader_id,
+r.phone
+FROM readers r
+LEFT JOIN loan l on l.reader_id = r.reader_id
+WHERE l.loan_id is null;
+
+SELECT
+a.name_autor,
+COUNT (ash.isbn_book) as all_books
+FROM autor a
+JOIN authorship ash on ash.id_autor=a.id_autor
+GROUP BY a.id_autor, a.name_autor
+ORDER BY all_books DESC;
+SELECT
+r.full_name,
+COUNT (l.loan_date) as all_loan
+FROM readers r
+LEFT JOIN loan l on l.reader_id=r.reader_id
+GROUP BY r.reader_id,r.full_name
+ORDER BY all_loan DESC;
+SELECT
+a.name_autor,
+COUNT (ash.isbn_book) as all_books
+FROM autor a
+JOIN authorship ash on ash.id_autor=a.id_autor
+GROUP BY a.id_autor, a.name_autor
+HAVING COUNT (ash.isbn_book) > 1
+ORDER BY all_books DESC;
+SELECT
+c.club_name,
+COUNT (m.reader_id) as player
+FROM club c
+LEFT JOIN members m on m.club_id = c.club_id
+GROUP BY c.club_id, c.club_name
+HAVING COUNT (m.reader_id) > 5
+ORDER BY player DESC;
+SELECT AVG(all_loan)
+FROM (
+    SELECT
+        r.reader_id,
+        COUNT(l.loan_id) AS all_loan
+    FROM readers r
+    LEFT JOIN loan l ON l.reader_id = r.reader_id
+    GROUP BY r.reader_id
+) AS reader_loans;
+
+
+
+SELECT full_name
+FROM readers
+WHERE reader_id
+IN (SELECT reader_id
+FROM loan
+WHERE isbn_book 
+IN (SELECT isbn
+FROM books
+where title = 'Война и мир') );
+SELECT isbn, title
+FROM books
+WHERE title = 'Война и мир';
+SELECT *
+FROM loan
+WHERE isbn_book = '978-5-17-118103-1';
+SELECT *
+FROM readers
+WHERE reader_id IN (
+    SELECT reader_id
+    FROM loan
+    WHERE isbn_book = '978-5-17-118103-1'
+);
+SELECT reader_id, isbn_book
+FROM loan
+WHERE isbn_book IN (
+    SELECT isbn
+    FROM books
+    WHERE title = 'Война и мир'
+);
